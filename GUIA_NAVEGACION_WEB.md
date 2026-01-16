@@ -8,11 +8,9 @@ Esta guía te explica cómo ver las páginas web que visitas desde tu móvil u o
 
 1. **Consultas DNS** - Todos los dominios que tu dispositivo intenta resolver
    - Ejemplo: `google.com`, `facebook.com`, `youtube.com`
-   
 2. **Conexiones HTTPS (parcial)** - El nombre del servidor (SNI) al que te conectas
    - Ejemplo: `www.amazon.com`, `api.twitter.com`
    - ⚠️ NO puedes ver el contenido cifrado (es seguro)
-   
 3. **Peticiones HTTP** - URLs completas y contenido de sitios sin cifrar
    - Ejemplo: `GET /index.html` en `http://example.com`
    - ⚠️ Muy pocos sitios usan HTTP hoy en día
@@ -35,6 +33,7 @@ Esta guía te explica cómo ver las páginas web que visitas desde tu móvil u o
 4. **Navega desde tu móvil** - abre Chrome, Safari, etc.
 
 Verás:
+
 - `DNS Query: google.com` → Cuando busques en Google
 - `TLS Client Hello → www.youtube.com` → Cuando abras YouTube
 - Las IPs de los servidores a los que te conectas
@@ -42,11 +41,13 @@ Verás:
 ### Opción 2: Solo DNS y Web
 
 Usa este filtro BPF antes de iniciar:
+
 ```
 (port 53) or (port 80) or (port 443)
 ```
 
 Esto captura:
+
 - Puerto 53: DNS (resolución de nombres)
 - Puerto 80: HTTP (raro hoy en día)
 - Puerto 443: HTTPS (solo el handshake TLS con SNI)
@@ -75,6 +76,7 @@ Cambia `192.168.1.160` por la IP de tu dispositivo.
 Protocolo: DNS
 Info: Query: www.google.com (A)
 ```
+
 **Significa:** Tu móvil está preguntando "¿cuál es la IP de www.google.com?"
 
 ### Ejemplo 2: Conexión HTTPS
@@ -83,7 +85,9 @@ Info: Query: www.google.com (A)
 Protocolo: HTTPS (www.youtube.com)
 Info: TLS Client Hello → www.youtube.com
 ```
+
 **Significa:** Tu móvil está iniciando una conexión cifrada a YouTube.
+
 - ✅ Puedes ver el dominio (www.youtube.com)
 - ❌ NO puedes ver qué vídeo estás viendo
 
@@ -93,6 +97,7 @@ Info: TLS Client Hello → www.youtube.com
 Protocolo: HTTP
 Info: GET /index.html Host: example.com
 ```
+
 **Significa:** Petición HTTP sin cifrar (muy poco común hoy).
 
 ---
@@ -125,26 +130,31 @@ Info: GET /index.html Host: example.com
 ## 🔍 Filtros BPF Útiles
 
 ### Solo tráfico web de un dispositivo
+
 ```
 host 192.168.1.160 and (port 80 or port 443)
 ```
 
 ### Solo DNS de toda la red
+
 ```
 port 53
 ```
 
 ### HTTP + HTTPS + DNS
+
 ```
 port 53 or port 80 or port 443
 ```
 
 ### Excluir tráfico local
+
 ```
 not net 192.168.1.0/24
 ```
 
 ### Solo tráfico hacia internet (no local)
+
 ```
 not (dst net 192.168.0.0/16 or dst net 10.0.0.0/8)
 ```
@@ -154,16 +164,19 @@ not (dst net 192.168.0.0/16 or dst net 10.0.0.0/8)
 ## ⚠️ Limitaciones Importantes
 
 ### HTTPS es Seguro
+
 - Solo ves el **nombre del servidor** (SNI)
 - NO ves URLs completas, formularios, contraseñas, contenido
 - Esto es **por diseño** - HTTPS protege tu privacidad
 
 ### Aplicaciones Modernas
+
 - Muchas apps usan **certificado pinning**
 - Algunas usan **DNS sobre HTTPS (DoH)** que oculta las consultas DNS
 - Apps bancarias y de seguridad son especialmente protegidas
 
 ### Cifrado Adicional
+
 - Si usas **VPN**, todo el tráfico está cifrado y no verás nada útil
 - **Tor** y proxies similares ocultan completamente el destino
 
@@ -174,21 +187,26 @@ not (dst net 192.168.0.0/16 or dst net 10.0.0.0/8)
 ### Paso a Paso: Ver Sitios que Visitas
 
 1. **Escanea la red**:
+
    - Click en "🔍 Escanear Red"
    - Encuentra tu móvil (ej: 192.168.1.160)
 
 2. **Configura el filtro BPF**:
+
    - Escribe: `host 192.168.1.160 and (port 53 or port 443)`
    - Esto captura DNS y HTTPS de tu móvil
 
 3. **Inicia la captura**:
+
    - Click en "▶ Iniciar Captura"
 
 4. **Navega desde tu móvil**:
+
    - Abre Chrome/Safari
    - Visita: www.google.com
 
 5. **Observa los paquetes**:
+
    ```
    DNS Query: google.com (A)
    DNS Response: google.com → 142.250.185.46

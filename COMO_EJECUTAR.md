@@ -37,6 +37,7 @@ Antes de ejecutar la aplicación, asegúrate de tener:
 3. ¡Listo! El backend y frontend se lanzarán automáticamente
 
 El script:
+
 - ✅ Verifica privilegios de administrador automáticamente
 - ✅ Lanza el backend en una ventana
 - ✅ Lanza el frontend en otra ventana
@@ -47,12 +48,15 @@ El script:
 Si prefieres lanzarlos por separado:
 
 **Backend:**
+
 ```powershell
 .\start-backend.ps1
 ```
+
 (Click derecho → "Ejecutar como administrador")
 
 **Frontend:**
+
 ```powershell
 .\start-frontend.ps1
 ```

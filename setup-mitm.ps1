@@ -26,7 +26,8 @@ Write-Host "[1/4] Habilitando IP Forwarding en el registro..." -ForegroundColor 
 try {
     Set-ItemProperty -Path "HKLM:\SYSTEM\CurrentControlSet\Services\Tcpip\Parameters" -Name "IPEnableRouter" -Value 1 -Type DWord
     Write-Host "      OK - IP Forwarding habilitado en registro" -ForegroundColor Green
-} catch {
+}
+catch {
     Write-Host "      WARN - No se pudo modificar el registro: $_" -ForegroundColor Yellow
 }
 
@@ -35,7 +36,8 @@ Write-Host "[2/4] Habilitando IP Forwarding en interfaces..." -ForegroundColor Y
 try {
     Set-NetIPInterface -Forwarding Enabled -ErrorAction SilentlyContinue
     Write-Host "      OK - Forwarding habilitado en todas las interfaces" -ForegroundColor Green
-} catch {
+}
+catch {
     Write-Host "      WARN - Error al habilitar forwarding: $_" -ForegroundColor Yellow
 }
 
@@ -44,7 +46,8 @@ Write-Host "[3/4] Deshabilitando ICMP Redirects..." -ForegroundColor Yellow
 try {
     netsh interface ipv4 set global icmpredirects=disabled | Out-Null
     Write-Host "      OK - ICMP Redirects deshabilitados" -ForegroundColor Green
-} catch {
+}
+catch {
     Write-Host "      WARN - No se pudo deshabilitar ICMP redirects: $_" -ForegroundColor Yellow
 }
 
@@ -54,7 +57,8 @@ try {
     # Allow IP forwarding through firewall
     netsh advfirewall firewall add rule name="Allow IP Forwarding" dir=in action=allow enable=yes 2>$null | Out-Null
     Write-Host "      OK - Regla de firewall creada" -ForegroundColor Green
-} catch {
+}
+catch {
     Write-Host "      INFO - Firewall ya configurado o no se necesita regla" -ForegroundColor Gray
 }
 
@@ -77,7 +81,8 @@ Write-Host "  IP Forwarding (registro): " -NoNewline
 $regValue = Get-ItemProperty -Path "HKLM:\SYSTEM\CurrentControlSet\Services\Tcpip\Parameters" -Name "IPEnableRouter" -ErrorAction SilentlyContinue
 if ($regValue.IPEnableRouter -eq 1) {
     Write-Host "HABILITADO" -ForegroundColor Green
-} else {
+}
+else {
     Write-Host "DESHABILITADO" -ForegroundColor Red
 }
 
