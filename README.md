@@ -15,6 +15,7 @@ Una aplicación web local para monitorear tráfico de red, realizar Man-in-the-M
 ## ✨ Características
 
 ### 🔍 Captura de Paquetes
+
 - **Captura en tiempo real** con Scapy y visualización WebSocket
 - **Parseo avanzado**: HTTP, HTTPS, DNS, TCP, UDP, ARP, ICMP, QUIC, SSDP
 - **Extracción SNI**: Dominio de conexiones TLS/HTTPS automáticamente
@@ -23,6 +24,7 @@ Una aplicación web local para monitorear tráfico de red, realizar Man-in-the-M
 - **Buffer inteligente**: Hasta 500 paquetes en memoria
 
 ### 🎯 MITM (Man-in-the-Middle)
+
 - **ARP Spoofing**: Intercepta tráfico sin configurar el dispositivo target
 - **Packet Forwarding**: Reenvío manual de paquetes (solución Windows)
 - **Multi-target**: Intercepta varios dispositivos simultáneamente
@@ -31,6 +33,7 @@ Una aplicación web local para monitorear tráfico de red, realizar Man-in-the-M
 - **Restauración automática**: ARP tables se restauran al detener
 
 ### 🌐 Interfaz Web Moderna
+
 - **Dashboard en tiempo real** con actualizaciones por WebSocket
 - **Filtros rápidos**: Dominios, DNS, HTTPS, Sin ARP/ICMP
 - **Vista detallada** de cada paquete con toda su info
@@ -51,6 +54,7 @@ Scapy necesita Npcap para capturar paquetes en Windows.
 4. Completa la instalación y **reinicia**
 
 **Linux/macOS:**
+
 ```bash
 # Linux
 sudo apt install libpcap-dev
@@ -62,6 +66,7 @@ sudo apt install libpcap-dev
 ### 2. Python 3.10+
 
 Verifica tu versión:
+
 ```bash
 python --version
 ```
@@ -69,6 +74,7 @@ python --version
 ### 3. Node.js 18+
 
 Para desarrollo del frontend:
+
 ```bash
 node --version
 npm --version
@@ -77,6 +83,7 @@ npm --version
 ### 4. Privilegios de Administrador
 
 La captura de paquetes y MITM requieren:
+
 - **Windows**: Ejecutar como Administrador
 - **Linux/macOS**: `sudo` o capabilities: `sudo setcap cap_net_raw,cap_net_admin=eip $(which python3)`
 
@@ -112,6 +119,7 @@ Para usar MITM, ejecuta **como Administrador**:
 ```
 
 Este script configura:
+
 - ✅ IP forwarding en registro y interfaces
 - ✅ Deshabilita ICMP redirects
 - ✅ Configura firewall
@@ -153,7 +161,7 @@ Abre **http://localhost:5173** en tu navegador.
 ### 1. Captura Básica de Paquetes
 
 1. **Selecciona una interfaz** de red (dropdown)
-2. *Opcional*: Añade filtro BPF (`tcp port 443`)
+2. _Opcional_: Añade filtro BPF (`tcp port 443`)
 3. **Click ▶️ Start Capture**
 4. Los paquetes aparecen en tiempo real
 5. **Click en un paquete** para ver detalles completos
@@ -162,13 +170,13 @@ Abre **http://localhost:5173** en tu navegador.
 
 Usa los botones para filtrar rápidamente:
 
-| Filtro | Descripción |
-|--------|-------------|
-| 📋 **Todo** | Muestra todos los paquetes capturados |
-| 🌐 **Dominios** | Solo DNS queries, HTTPS con SNI, HTTP con Host |
-| 🔍 **DNS** | Solo consultas y respuestas DNS |
-| 🔒 **HTTPS** | Solo tráfico TLS/SSL |
-| 🚫 **Sin ARP/ICMP** | Oculta el "ruido" de protocolos de capa 2 |
+| Filtro              | Descripción                                    |
+| ------------------- | ---------------------------------------------- |
+| 📋 **Todo**         | Muestra todos los paquetes capturados          |
+| 🌐 **Dominios**     | Solo DNS queries, HTTPS con SNI, HTTP con Host |
+| 🔍 **DNS**          | Solo consultas y respuestas DNS                |
+| 🔒 **HTTPS**        | Solo tráfico TLS/SSL                           |
+| 🚫 **Sin ARP/ICMP** | Oculta el "ruido" de protocolos de capa 2      |
 
 ### 3. Man-in-the-Middle (MITM)
 
@@ -212,15 +220,15 @@ HTTP:  GET /api/data Host: api.example.com
 
 Antes de capturar, especifica un filtro BPF:
 
-| Filtro                        | Descripción                       |
-| ----------------------------- | --------------------------------- |
-| `tcp port 80`                 | Solo tráfico HTTP                 |
-| `tcp port 443`                | Solo tráfico HTTPS                |
-| `udp port 53`                 | Solo consultas DNS                |
-| `host 192.168.1.100`          | Tráfico hacia/desde IP específica |
-| `net 192.168.1.0/24`          | Tráfico de la subred              |
-| `not arp and not icmp`        | Excluir ARP e ICMP                |
-| `tcp[tcpflags] & tcp-syn != 0`| Solo SYN packets (conexiones)     |
+| Filtro                         | Descripción                       |
+| ------------------------------ | --------------------------------- |
+| `tcp port 80`                  | Solo tráfico HTTP                 |
+| `tcp port 443`                 | Solo tráfico HTTPS                |
+| `udp port 53`                  | Solo consultas DNS                |
+| `host 192.168.1.100`           | Tráfico hacia/desde IP específica |
+| `net 192.168.1.0/24`           | Tráfico de la subred              |
+| `not arp and not icmp`         | Excluir ARP e ICMP                |
+| `tcp[tcpflags] & tcp-syn != 0` | Solo SYN packets (conexiones)     |
 
 Más info: https://biot.com/capstats/bpf.html
 
@@ -264,6 +272,7 @@ redscan/
 ### Stack Tecnológico
 
 **Backend:**
+
 - Python 3.10+
 - FastAPI (web framework async)
 - Scapy (captura y manipulación de paquetes)
@@ -271,6 +280,7 @@ redscan/
 - WebSockets (streaming en tiempo real)
 
 **Frontend:**
+
 - React 18 con TypeScript
 - Vite (build tool)
 - CSS custom (sin frameworks)
@@ -307,6 +317,7 @@ SOLO PARA FINES EDUCATIVOS Y PENTESTING AUTORIZADO.
 ### Uso Legítimo
 
 ✅ **Casos apropiados:**
+
 - Tu red doméstica (aprendizaje)
 - Laboratorio de pruebas
 - Red corporativa con autorización IT firmada
@@ -327,14 +338,15 @@ SOLO PARA FINES EDUCATIVOS Y PENTESTING AUTORIZADO.
 
 ## 📝 Protocolos Soportados
 
-| Capa | Protocolos |
-|------|------------|
-| **Capa 2** | Ethernet, ARP |
-| **Capa 3** | IPv4, IPv6, ICMP |
-| **Capa 4** | TCP, UDP |
+| Capa       | Protocolos                         |
+| ---------- | ---------------------------------- |
+| **Capa 2** | Ethernet, ARP                      |
+| **Capa 3** | IPv4, IPv6, ICMP                   |
+| **Capa 4** | TCP, UDP                           |
 | **Capa 7** | HTTP, HTTPS (SNI), DNS, QUIC, SSDP |
 
 **Información extraída:**
+
 - **TCP**: Flags (SYN, ACK, FIN, RST, PSH), seq, ack, puertos
 - **DNS**: Queries (A, AAAA, MX, etc.), respuestas con IPs/TTL
 - **HTTP**: Método, path, host, user-agent, status code
@@ -347,6 +359,7 @@ SOLO PARA FINES EDUCATIVOS Y PENTESTING AUTORIZADO.
 ### "No se pueden capturar paquetes"
 
 ✅ **Soluciones:**
+
 - Verifica que Npcap esté instalado con "WinPcap API-compatible Mode"
 - **Ejecuta como Administrador** (click derecho → "Ejecutar como administrador")
 - Comprueba firewall/antivirus no esté bloqueando
@@ -355,6 +368,7 @@ SOLO PARA FINES EDUCATIVOS Y PENTESTING AUTORIZADO.
 ### "MITM no funciona / Dispositivo pierde conexión"
 
 ✅ **Soluciones:**
+
 1. Ejecuta `.\setup-mitm.ps1` como Administrador
 2. **Reinicia Windows** después del setup
 3. Verifica en logs del backend: `📦 Packet forwarding: ACTIVO`
@@ -367,6 +381,7 @@ SOLO PARA FINES EDUCATIVOS Y PENTESTING AUTORIZADO.
 ### "No aparecen paquetes en la interfaz"
 
 ✅ **Soluciones:**
+
 - Verifica que el sniffer esté "Capturando" (no "Detenido")
 - Selecciona la **interfaz correcta** (Ethernet/Wi-Fi activa)
 - Si usas MITM, **inicia captura DESPUÉS** de iniciar MITM
@@ -376,6 +391,7 @@ SOLO PARA FINES EDUCATIVOS Y PENTESTING AUTORIZADO.
 ### "Error al conectar WebSocket"
 
 ✅ **Soluciones:**
+
 - Asegúrate de que el backend esté corriendo (http://localhost:8000/docs)
 - Verifica puerto 8000 disponible: `netstat -ano | findstr :8000`
 - Revisa consola del navegador (F12) para errores
@@ -384,6 +400,7 @@ SOLO PARA FINES EDUCATIVOS Y PENTESTING AUTORIZADO.
 ### "No se detectan interfaces"
 
 ✅ **Soluciones:**
+
 - Reinstala Npcap con modo WinPcap compatibilidad
 - Reinicia el sistema
 - Verifica que Npcap service esté corriendo:
@@ -396,11 +413,13 @@ SOLO PARA FINES EDUCATIVOS Y PENTESTING AUTORIZADO.
 ✅ **Soluciones:**
 
 **Opción 1** - Ejecutar con sudo:
+
 ```bash
 sudo python -m backend.main
 ```
 
 **Opción 2** - Dar capabilities (recomendado):
+
 ```bash
 sudo setcap cap_net_raw,cap_net_admin=eip $(which python3)
 ```
@@ -410,16 +429,19 @@ sudo setcap cap_net_raw,cap_net_admin=eip $(which python3)
 ## 📚 Recursos para Aprender
 
 ### Documentación Oficial
+
 - [Scapy](https://scapy.readthedocs.io/) - Manipulación de paquetes
 - [FastAPI](https://fastapi.tiangolo.com/) - Framework web
 - [BPF Filters](https://biot.com/capstats/bpf.html) - Sintaxis de filtros
 
 ### Ciberseguridad
+
 - [ARP Spoofing](https://en.wikipedia.org/wiki/ARP_spoofing)
 - [TCP/IP Guide](http://www.tcpipguide.com/)
 - [Wireshark](https://www.wireshark.org/docs/) - Análisis de protocolos
 
 ### Herramientas Similares
+
 - **Wireshark** - Análisis de protocolos profundo
 - **bettercap** - Framework MITM completo
 - **mitmproxy** - Proxy HTTPS interactivo
